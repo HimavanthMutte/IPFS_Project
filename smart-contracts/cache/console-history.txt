@@ -1,0 +1,7 @@
+.exit
+await contract.getMyFiles()
+await contract.uploadFile("QmTestCID12345", "myFile.pdf", true)
+await contract.getMyFiles()
+const contract = await ethers.getContractAt("FileRegistry", "0x5FbDB2315678afecb367f032d93F642f64180aa3")
+owner.address
+const [owner] = await ethers.getSigners()

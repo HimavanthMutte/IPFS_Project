@@ -1,0 +1,734 @@
+@import "tailwindcss";
+
+/* Cyberpunk Theme Variables - Dark Mode */
+:root {
+  --cyber-bg: #0A0A10;
+  --cyber-bg-alt: #151520;
+  --cyber-primary: #00FFFF;
+  --cyber-primary-alt: #00CFFF;
+  --cyber-secondary: #39FF14;
+  --cyber-accent: #FF00FF;
+  --cyber-text: #A0A0FF;
+  --cyber-text-muted: #6B6B8F;
+  --cyber-border: rgba(0, 255, 255, 0.2);
+  --cyber-glow: rgba(0, 255, 255, 0.4);
+}
+
+/* Cyberpunk Theme Variables - Light Mode */
+:root[data-color-mode="light"] {
+  --cyber-bg: #F5F5F5;
+  --cyber-bg-alt: #E8E8E8;
+  --cyber-primary: #0066CC;
+  --cyber-primary-alt: #0088FF;
+  --cyber-secondary: #00AA44;
+  --cyber-accent: #CC00CC;
+  --cyber-text: #1A1A3A;
+  --cyber-text-muted: #4A4A6A;
+  --cyber-border: rgba(0, 102, 204, 0.3);
+  --cyber-glow: rgba(0, 102, 204, 0.5);
+}
+
+/* Glassmorphism Theme Variables - Dark Mode */
+:root[data-theme="glassmorphism"] {
+  --glass-bg: #0F0F1E;
+  --glass-bg-alt: #1A1A2E;
+  --glass-primary: #6366F1;
+  --glass-primary-alt: #8B5CF6;
+  --glass-secondary: #EC4899;
+  --glass-accent: #F59E0B;
+  --glass-text: #E5E7EB;
+  --glass-text-muted: #9CA3AF;
+  --glass-border: rgba(99, 102, 241, 0.3);
+  --glass-glow: rgba(99, 102, 241, 0.5);
+}
+
+/* Glassmorphism Theme Variables - Light Mode */
+:root[data-theme="glassmorphism"][data-color-mode="light"] {
+  --glass-bg: #F8F9FA;
+  --glass-bg-alt: #E9ECEF;
+  --glass-primary: #6366F1;
+  --glass-primary-alt: #8B5CF6;
+  --glass-secondary: #EC4899;
+  --glass-accent: #F59E0B;
+  --glass-text: #1F2937;
+  --glass-text-muted: #6B7280;
+  --glass-border: rgba(99, 102, 241, 0.2);
+  --glass-glow: rgba(99, 102, 241, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--cyber-bg);
+  --color-foreground: var(--cyber-text);
+  --font-sans: var(--font-orbitron), 'Orbitron', monospace;
+  --font-mono: var(--font-space-mono), 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--cyber-bg);
+  color: var(--cyber-text);
+  font-family: var(--font-orbitron), 'Orbitron', monospace;
+  font-weight: 400;
+  overflow-x: hidden;
+  position: relative;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+body[data-color-mode="light"] {
+  background: var(--cyber-bg);
+}
+
+body[data-theme="glassmorphism"] {
+  background: linear-gradient(135deg, var(--glass-bg) 0%, var(--glass-bg-alt) 50%, var(--glass-bg-alt) 100%);
+  color: var(--glass-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+body[data-theme="glassmorphism"][data-color-mode="light"] {
+  background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 50%, #DEE2E6 100%);
+}
+
+body[data-theme="glassmorphism"]::before {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+  background-size: 100% 100%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+  animation: gridMove 20s linear infinite;
+}
+
+body[data-color-mode="light"]::before {
+  background-image: 
+    linear-gradient(rgba(0, 102, 204, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 204, 0.05) 1px, transparent 1px);
+}
+
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+@keyframes scanLine {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100vh; opacity: 0; }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px var(--cyber-primary), 0 0 10px var(--cyber-primary), 0 0 15px var(--cyber-primary); }
+  50% { box-shadow: 0 0 10px var(--cyber-primary), 0 0 20px var(--cyber-primary), 0 0 30px var(--cyber-primary); }
+}
+
+@keyframes dataStream {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes drawBorder {
+  0% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+  25% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 0); }
+  75% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes rotateCube {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(0);
+    opacity: 0;
+  }
+}
+
+.cyber-container {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 10, 16, 0.6);
+  border: 1px solid var(--cyber-border);
+  backdrop-filter: blur(10px);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: all 0.3s ease;
+}
+
+body[data-color-mode="light"] .cyber-container {
+  background: rgba(245, 245, 245, 0.8);
+  border-color: var(--cyber-border);
+}
+
+body[data-color-mode="light"] .cyber-button:hover {
+  color: var(--cyber-bg);
+}
+
+body[data-color-mode="light"] .cyber-button-primary {
+  color: white;
+}
+
+body[data-color-mode="light"] .cyber-input {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--cyber-text);
+}
+
+.cyber-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px solid var(--cyber-primary);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cyber-container:hover::before {
+  opacity: 0.5;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.cyber-container:hover {
+  box-shadow: 0 0 20px var(--cyber-glow), inset 0 0 20px rgba(0, 255, 255, 0.1);
+  border-color: var(--cyber-primary);
+}
+
+.cyber-button {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--cyber-primary);
+  color: var(--cyber-primary);
+  font-family: var(--font-orbitron), 'Orbitron', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 24px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: all 0.3s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cyber-button svg {
+  color: inherit !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--cyber-primary);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.cyber-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+  z-index: -1;
+}
+
+.cyber-button:hover {
+  color: var(--cyber-bg);
+  box-shadow: 0 0 20px var(--cyber-primary);
+}
+
+.cyber-button:hover::before {
+  left: 0;
+}
+
+.cyber-button:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+.cyber-button-primary {
+  background: var(--cyber-primary);
+  color: var(--cyber-bg);
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 15px var(--cyber-glow);
+}
+
+.cyber-button-primary:hover {
+  background: var(--cyber-primary-alt);
+  box-shadow: 0 0 25px var(--cyber-primary), 0 0 50px var(--cyber-primary);
+}
+
+.cyber-input {
+  background: rgba(10, 10, 16, 0.8);
+  border: 1px solid var(--cyber-border);
+  color: var(--cyber-text);
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  padding: 10px 15px;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.cyber-input:focus {
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 15px var(--cyber-glow), inset 0 0 10px rgba(0, 255, 255, 0.1);
+  animation: drawBorder 0.5s ease forwards;
+}
+
+.cyber-text-glow {
+  text-shadow: 0 0 10px var(--cyber-primary), 0 0 20px var(--cyber-primary), 0 0 30px var(--cyber-primary);
+  color: var(--cyber-primary);
+}
+
+.cyber-title {
+  font-family: var(--font-orbitron), 'Orbitron', monospace;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, var(--cyber-primary), var(--cyber-secondary), var(--cyber-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.cyber-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyber-primary), transparent);
+  position: relative;
+  margin: 20px 0;
+}
+
+.cyber-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 3px;
+  background: var(--cyber-primary);
+  opacity: 0.3;
+  animation: dataStream 2s linear infinite;
+}
+
+.cyber-card {
+  background: rgba(10, 10, 16, 0.7);
+  border: 1px solid var(--cyber-border);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  animation: dataStream 3s linear infinite;
+}
+
+.cyber-card:hover {
+  border-color: var(--cyber-primary);
+  box-shadow: 0 0 25px var(--cyber-glow), inset 0 0 25px rgba(0, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.cyber-loader {
+  width: 60px;
+  height: 60px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateCube 2s linear infinite;
+}
+
+.cyber-loader::before,
+.cyber-loader::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--cyber-primary);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.cyber-loader::before {
+  transform: rotateX(60deg) rotateY(0deg);
+  box-shadow: 0 0 20px var(--cyber-primary);
+}
+
+.cyber-loader::after {
+  transform: rotateX(0deg) rotateY(60deg);
+  box-shadow: 0 0 20px var(--cyber-secondary);
+}
+
+.cyber-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--cyber-primary);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(0, 255, 255, 0.1);
+  color: var(--cyber-primary);
+}
+
+.cyber-badge-success {
+  border-color: var(--cyber-secondary);
+  color: var(--cyber-secondary);
+  background: rgba(57, 255, 20, 0.1);
+}
+
+.cyber-status {
+  position: relative;
+  padding: 10px 15px;
+  background: rgba(10, 10, 16, 0.9);
+  border-left: 3px solid var(--cyber-primary);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.cyber-progress {
+  height: 4px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid var(--cyber-border);
+  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  overflow: hidden;
+  position: relative;
+}
+
+.cyber-progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyber-primary), var(--cyber-secondary));
+  box-shadow: 0 0 10px var(--cyber-primary);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.glitch-text {
+  animation: glitch 0.3s ease-in-out;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* Override Tailwind utilities for cyberpunk theme */
+.text-foreground {
+  color: var(--cyber-text);
+}
+
+.bg-background {
+  background: var(--cyber-bg);
+}
+
+.border-foreground {
+  border-color: var(--cyber-border);
+}
+
+/* Glassmorphism Theme Styles */
+body[data-theme="glassmorphism"] .cyber-container {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  clip-path: none;
+  transition: all 0.3s ease;
+}
+
+body[data-theme="glassmorphism"][data-color-mode="light"] .cyber-container {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body[data-theme="glassmorphism"] .cyber-container:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--glass-primary);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+body[data-theme="glassmorphism"] .cyber-container::before {
+  display: none;
+}
+
+body[data-theme="glassmorphism"] .cyber-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  clip-path: none;
+}
+
+body[data-theme="glassmorphism"][data-color-mode="light"] .cyber-card {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+body[data-theme="glassmorphism"] .cyber-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--glass-primary);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.25);
+}
+
+body[data-theme="glassmorphism"] .cyber-card::after {
+  display: none;
+}
+
+body[data-theme="glassmorphism"] .cyber-button {
+  background: rgba(99, 102, 241, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-primary);
+  border-radius: 12px;
+  color: var(--glass-primary);
+  clip-path: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+body[data-theme="glassmorphism"] .cyber-button svg,
+body[data-theme="glassmorphism"] .cyber-button .text-current {
+  color: var(--glass-primary);
+  fill: none;
+  stroke: currentColor;
+}
+
+body[data-theme="glassmorphism"] .cyber-button:hover {
+  background: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+}
+
+body[data-theme="glassmorphism"] .cyber-button svg,
+body[data-theme="glassmorphism"] .cyber-button .text-current {
+  color: var(--glass-primary);
+  fill: none;
+  stroke: currentColor;
+}
+
+body[data-theme="glassmorphism"] .cyber-button::before,
+body[data-theme="glassmorphism"] .cyber-button::after {
+  display: none;
+}
+
+body[data-theme="glassmorphism"] .cyber-button-primary {
+  background: linear-gradient(135deg, var(--glass-primary), var(--glass-primary-alt));
+  color: white;
+  border: none;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+body[data-theme="glassmorphism"] .cyber-button-primary:hover {
+  background: linear-gradient(135deg, var(--glass-primary-alt), var(--glass-secondary));
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+}
+
+body[data-theme="glassmorphism"] .cyber-input {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--glass-text);
+  clip-path: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body[data-theme="glassmorphism"][data-color-mode="light"] .cyber-input {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--glass-border);
+}
+
+body[data-theme="glassmorphism"] .cyber-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--glass-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2),
+    0 8px 24px rgba(99, 102, 241, 0.15);
+  animation: none;
+}
+
+body[data-theme="glassmorphism"] .cyber-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--glass-primary), var(--glass-secondary), var(--glass-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+body[data-theme="glassmorphism"] .cyber-divider,
+body[data-theme="glassmorphism"][data-color-mode="light"] .cyber-divider,
+body[data-theme="glassmorphism"][data-color-mode="dark"] .cyber-divider {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body[data-theme="glassmorphism"] .cyber-divider::before,
+body[data-theme="glassmorphism"][data-color-mode="light"] .cyber-divider::before,
+body[data-theme="glassmorphism"][data-color-mode="dark"] .cyber-divider::before {
+  display: none !important;
+}
+
+body[data-theme="glassmorphism"] .cyber-badge {
+  background: rgba(99, 102, 241, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-primary);
+  border-radius: 8px;
+  clip-path: none;
+  color: var(--glass-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600;
+}
+
+body[data-theme="glassmorphism"] .cyber-badge-success {
+  background: rgba(236, 72, 153, 0.2);
+  border-color: var(--glass-secondary);
+  color: var(--glass-secondary);
+}
+
+body[data-theme="glassmorphism"] .cyber-status {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-left: 3px solid var(--glass-primary);
+  border-radius: 12px;
+  clip-path: none;
+  color: var(--glass-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body[data-theme="glassmorphism"] .cyber-progress {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 4px;
+  clip-path: none;
+}
+
+body[data-theme="glassmorphism"] .cyber-progress::after {
+  background: linear-gradient(90deg, var(--glass-primary), var(--glass-secondary));
+  box-shadow: 0 0 10px var(--glass-primary);
+}
+
+body[data-theme="glassmorphism"] .cyber-loader {
+  border-color: var(--glass-primary);
+}
+
+body[data-theme="glassmorphism"] .cyber-loader::before,
+body[data-theme="glassmorphism"] .cyber-loader::after {
+  border-color: var(--glass-primary);
+  box-shadow: 0 0 20px var(--glass-primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cyber-container,
+  .cyber-card {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  
+  body[data-theme="glassmorphism"] .cyber-container,
+  body[data-theme="glassmorphism"] .cyber-card {
+    clip-path: none;
+  }
+  
+  .cyber-button {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+}
